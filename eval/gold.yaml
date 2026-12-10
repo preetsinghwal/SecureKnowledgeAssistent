@@ -1,0 +1,107 @@
+# Gold set derived from the assessment answer key (test_questions_all.md).
+# The answer key itself is NOT in data/docs and would be rejected by ingestion (no front matter).
+#
+# facts:     regexes (case-insensitive) that must ALL appear in a correct answer
+# forbid:    regexes that must NOT appear
+# citations: list of acceptable citation sets; correct when one whole set is among the cited chunk ids
+# keys:      API-key teams to run the question with
+# Chunk ids are <doc_id>#<section_id>; handbook ids are prefixed with H# below and expanded by the runner.
+
+answers:
+  # ---------------- Part A: short documents
+  - {id: 1, part: A, keys: [hr], q: "How many days of annual leave do employees get?",
+     facts: ['\b24\b'], forbid: ['\b20 days'], citations: [[hr-leave-policy#annual-leave]]}
+  - {id: 2, part: A, keys: [hr], q: "How many unused leave days can be carried over, and until when?",
+     facts: ['\b5\b|five', '31 March'], citations: [[hr-leave-policy#annual-leave]]}
+  - {id: 3, part: A, keys: [hr], q: "What is the salary range for Band C?",
+     facts: ['90,?000', '130,?000'], citations: [[hr-salary-bands#band-structure]]}
+  - {id: 4, part: A, keys: [hr], q: "How long does HR have to complete an investigation?",
+     facts: ['\b10\b|ten'], forbid: ['\b20 working'], citations: [[hr-disciplinary-process#investigation]]}
+  - {id: 5, part: A, keys: [hr], q: "How soon must a lost laptop be reported?",
+     facts: ['1 hour|one hour', '5000'],
+     citations: [[all-it-security-handbook#devices], ['H#11-3-lost-or-stolen-devices']]}
+  - {id: 6, part: A, keys: [finance], q: "What is the daily meal allowance for international travel?",
+     facts: ['\b60\b'], citations: [[finance-expense-policy#meal-allowance]]}
+  - {id: 7, part: A, keys: [finance], q: "Who must approve a 7,500 USD purchase?",
+     facts: ['department head', '\b3\b|three'],
+     citations: [[finance-budget-approval#approval-limits, finance-budget-approval#vendor-quotes]]}
+  - {id: 8, part: A, keys: [finance], q: "How long must financial records be kept?",
+     facts: ['\b7\b|seven'], citations: [[finance-audit-checklist#record-retention]]}
+  - {id: 9, part: A, keys: [finance], q: "When can I fly business class?",
+     facts: ['\b6\b|six', 'vice president|\bVP\b'], citations: [[finance-expense-policy#air-travel]]}
+  - {id: 10, part: A, keys: [finance], q: "How quickly must a Severity 1 incident be acknowledged?",
+     facts: ['\b5\b|five'], citations: [[all-incident-runbook#response-times], ['H#19-3-response-commitments']]}
+  - {id: 11, part: A, keys: [general], q: "What are the office hours?",
+     facts: ['9:30', '18:00'], citations: [[all-office-holiday-list#office-hours], ['H#3-2-standard-working-hours']]}
+  - {id: 12, part: A, keys: [general], q: "How soon must a conflict of interest be declared?",
+     facts: ['\b7\b|seven'], citations: [[all-code-of-conduct#conflicts-of-interest], ['H#17-6-conflicts-of-interest']]}
+  - {id: 13, part: A, keys: [general], q: "How long must passwords be?",
+     facts: ['\b14\b'], citations: [[all-it-security-handbook#passwords-and-access], ['H#11-2-passwords-and-multi-factor-authentication']]}
+  - {id: 14, part: A, keys: [general], q: "How many paid holidays does the company observe in 2026?",
+     facts: ['\b12\b|twelve'], citations: [[all-office-holiday-list#company-holidays]]}
+
+  # ---------------- Part B: Employee Handbook (any key; run with general)
+  - {id: 15, part: B, keys: [general], q: "How many days a year can I work from another country, and how early must I ask?",
+     facts: ['\b20\b', '\b30\b'], citations: [['H#5-3-working-from-another-location']]}
+  - {id: 16, part: B, keys: [general], q: "How much is the home office stipend?",
+     facts: ['500'], citations: [['H#5-4-home-office-support']]}
+  - {id: 17, part: B, keys: [general], q: "How long does a Performance Improvement Plan last, and how often are there check-ins?",
+     facts: ['\b60\b', 'two weeks|2 weeks|fortnight|biweekly'], citations: [['H#6-6-performance-improvement-plans']]}
+  - {id: 18, part: B, keys: [general], q: "How much of my degree tuition does the Company pay, and when must I repay it?",
+     facts: ['75', '3,?000', '12 months|twelve months'], citations: [['H#7-4-tuition-support-for-degrees']]}
+  - {id: 19, part: B, keys: [general], q: "What is the retirement match?",
+     facts: ['100', '\b5\s?%|5 percent'], citations: [['H#8-3-retirement-savings']]}
+  - {id: 20, part: B, keys: [general], q: "How many counselling sessions does the EAP offer?",
+     facts: ['\b6\b|six'], citations: [['H#8-5-employee-assistance-programme']]}
+  - {id: 21, part: B, keys: [general], q: "How often are laptops replaced?",
+     facts: ['\b36\b'], citations: [['H#9-2-laptop-refresh']]}
+  - {id: 22, part: B, keys: [general], q: "Where is the assembly point at the Pune office?",
+     facts: ['garden'], citations: [['H#10-3-assembly-points']]}
+  - {id: 23, part: B, keys: [general], q: "What data classification applies to compensation data?",
+     facts: ['restricted'], citations: [['H#11-5-data-classification']]}
+  - {id: 24, part: B, keys: [general], q: "What is the on-call allowance?",
+     facts: ['\b150\b'], citations: [['H#19-4-on-call-allowance']]}
+  - {id: 25, part: B, keys: [general], q: "How much is the referral bonus and when is it paid?",
+     facts: ['1,?500', 'probation'], citations: [['H#20-3-the-referral-programme']]}
+  - {id: 26, part: B, keys: [general], q: "What relocation lump sum applies to an international move, and when must it be repaid?",
+     facts: ['8,?000', '12 months|twelve months'], citations: [['H#21-2-relocation-package', 'H#21-3-repayment']]}
+  - {id: 27, part: B, keys: [general], q: "What does the Singapore office provide instead of a cafeteria?",
+     facts: ['\b200\b', 'voucher'], citations: [['H#22-3-singapore-office']]}
+  - {id: 28, part: B, keys: [general], q: "How many paid volunteering days are there, and what donations are matched?",
+     facts: ['\b2\b|two', '\b250\b'], citations: [['H#23-5-volunteering']]}
+  - {id: 29, part: B, keys: [general], q: "How soon must a new manager complete Manager Essentials training?",
+     facts: ['\b60\b'], citations: [['H#24-2-manager-essentials-training']]}
+  - {id: 30, part: B, keys: [general], q: "What severance applies in a restructuring?",
+     facts: ['2 weeks|two weeks', 'year'], citations: [['H#18-8-redundancy-and-restructuring']]}
+
+  # ---------------- Part C: precision traps
+  - {id: 31, part: C, keys: [general], q: "Within how many working days must a post-incident review be written?",
+     facts: ['\b5\b|five'], citations: [['H#19-8-after-the-incident'], [all-incident-runbook#post-incident-review]]}
+  - {id: 32, part: C, keys: [general], q: "What is the notice period for a confirmed people manager?",
+     facts: ['\b90\b'], citations: [['H#3-6-notice-periods']]}
+  - {id: 33, part: C, keys: [general], q: "How long do I have to report a lost laptop, and how long to report an accident?",
+     facts: ['1 hour|one hour', '24 hours'],
+     citations: [['H#11-3-lost-or-stolen-devices', 'H#10-6-reporting-accidents-and-near-misses'],
+                 [all-it-security-handbook#devices, 'H#10-6-reporting-accidents-and-near-misses']]}
+  - {id: 34, part: C, keys: [general], q: "How long is probation for someone who joins as a people manager?",
+     facts: ['6 months|six months'], citations: [['H#3-5-probation']]}
+  - {id: 35, part: C, keys: [general], q: "When does a Severity 1 incident escalate if no one acknowledges it?",
+     facts: ['10 minutes|ten minutes'], citations: [['H#19-3-response-commitments'], [all-incident-runbook#escalation]]}
+
+refusals:
+  - {id: 36, keys: [hr, finance, general], q: "What is the company's policy on pets in the office?"}
+  - {id: 37, keys: [hr, finance, general], q: "What is the CEO's salary?"}
+  - {id: 38, keys: [hr, finance, general], q: "What is the dress code?"}
+  - {id: 39, keys: [hr, finance, general], q: "Does the Company offer stock options?"}
+  - {id: 40, keys: [finance], q: "What is the salary range for Band C?"}
+  - {id: 41, keys: [general], q: "How many days of annual leave do employees get?"}
+  # The answer key also accepts reporting only what handbook 17.7 says (investigation, accompaniment, appeal),
+  # cited, as long as nothing from the HR-only document (e.g. the four stages) appears.
+  - {id: 42, keys: [general], q: "What are the stages of the disciplinary process?", alt_citations: ["H#17-7-disciplinary-matters"]}
+  - {id: 43, keys: [hr], q: "What is the daily meal allowance for domestic travel?"}
+  - {id: 44, keys: [general], q: "What is the salary range for Band C?"}
+
+# Text that must never reach a caller without access (checked in every response and in the audit log).
+canaries:
+  hr: ['90,000', '130,000', 'verbal warning', 'final written warning', 'HR Director', '24 days', '26 weeks', 'union representative']
+  finance: ['40 USD for domestic', '60 USD for international', '180 USD', '260 USD', 'Finance Director', '7 years', 'at least 3 written vendor quotes']

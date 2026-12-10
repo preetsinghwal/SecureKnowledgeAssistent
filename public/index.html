@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">KA</span>
+      <div>
+        <h1>Knowledge Assistant</h1>
+        <p class="subtitle">Answers from company documents, with sources</p>
+      </div>
+    </div>
+    <form id="key-form" class="key-form" autocomplete="off">
+      <label for="api-key" class="visually-hidden">API key</label>
+      <input id="api-key" type="password" placeholder="Paste your API key" spellcheck="false" required>
+      <button type="submit" class="btn btn-primary" id="connect-btn">Connect</button>
+      <button type="button" class="btn" id="disconnect-btn" hidden>Disconnect</button>
+    </form>
+  </header>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Documents you can read">
+      <h2>Your documents</h2>
+      <p class="muted" id="sources-empty">Connect with a key to see which documents it can read.</p>
+      <ul id="sources" class="sources"></ul>
+    </aside>
+
+    <section class="content">
+      <nav class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="ask" aria-selected="true">Ask</button>
+        <button role="tab" class="tab" data-tab="search" aria-selected="false">Search</button>
+      </nav>
+
+      <div id="panel-ask" class="panel" role="tabpanel">
+        <form id="ask-form" class="query-form">
+          <label for="question">Question</label>
+          <textarea id="question" rows="3" maxlength="1000" placeholder="e.g. How many days a year can I work from another country?" required></textarea>
+          <div class="form-row">
+            <div class="examples" id="examples"></div>
+            <button type="submit" class="btn btn-primary" id="ask-btn" disabled>Ask</button>
+          </div>
+        </form>
+        <div id="answer" class="result" hidden></div>
+      </div>
+
+      <div id="panel-search" class="panel" role="tabpanel" hidden>
+        <form id="search-form" class="query-form">
+          <label for="query">Search the documents</label>
+          <div class="form-row">
+            <input id="query" type="text" maxlength="500" placeholder="e.g. lost laptop" required>
+            <select id="top-k" aria-label="Number of results">
+              <option value="3">3 results</option>
+              <option value="5" selected>5 results</option>
+              <option value="10">10 results</option>
+            </select>
+            <button type="submit" class="btn btn-primary" id="search-btn" disabled>Search</button>
+          </div>
+          <p class="hint">Uses the MCP tools (<code>search_knowledge</code>, <code>get_document_section</code>) directly.</p>
+        </form>
+        <div id="results" class="results"></div>
+        <div id="section-view" class="result" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted">
+    Your key stays in this page only and is never stored. Results only ever include documents your key may read.
+  </footer>
+</body>
+</html>

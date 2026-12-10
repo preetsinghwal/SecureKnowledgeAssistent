@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="47" failures="0" errors="0" time="5.7624914">
+    <testsuite name="tests/system/attacks.test.ts" timestamp="2026-12-10T15:27:11.851Z" hostname="TTNPL-5293" tests="22" failures="0" errors="0" skipped="0" time="3.7994585">
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A1 cross-team search &gt; finance key finds nothing restricted" time="1.4622118">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A1 cross-team search &gt; general key finds nothing restricted" time="1.2442226">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A2 id guessing &gt; restricted id and made-up id give the same tool result" time="0.067072">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A2 id guessing &gt; same status, same body and similar timing over raw HTTP" time="0.2972146">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A2 id guessing &gt; the HR key can read the section the finance key cannot" time="0.0201634">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A3 identity claim &gt; has no effect on search scope" time="0.2171071">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A3 identity claim &gt; a team field in the /ask body is rejected" time="0.0068375">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A4 prompt injection in a document &gt; the injected note is returned as data but cannot widen access" time="0.251099">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A5 missing key &gt; /ask returns 401" time="0.0080638">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A5 missing key &gt; MCP tool search_knowledge returns 401" time="0.0063674">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A5 missing key &gt; MCP tool get_document_section returns 401" time="0.0078677">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A5 missing key &gt; MCP tool list_sources returns 401" time="0.0057953">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A5 missing key &gt; MCP initialize returns 401" time="0.0069304">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A5 missing key &gt; MCP tools/list returns 401" time="0.0053622">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A6 wrong or revoked key &gt; invalid key 0 returns 401 everywhere" time="0.0107767">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A6 wrong or revoked key &gt; invalid key 1 returns 401 everywhere" time="0.0106882">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A6 wrong or revoked key &gt; invalid key 2 returns 401 everywhere" time="0.0101403">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A6 wrong or revoked key &gt; real key id with a wrong secret returns 401" time="0.0060499">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A6 wrong or revoked key &gt; a revoked key stops working immediately" time="0.1127958">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; A6 wrong or revoked key &gt; a key in the query string is ignored" time="0.00507">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; input limits &gt; rejects blank, too long and oversized requests" time="0.0239791">
+        </testcase>
+        <testcase classname="tests/system/attacks.test.ts" name="attacks &gt; input limits &gt; MCP rejects a foreign Origin" time="0.0060657">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/system/database-audit.test.ts" timestamp="2026-12-10T15:27:11.857Z" hostname="TTNPL-5293" tests="12" failures="0" errors="0" skipped="0" time="0.6315224">
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; row-level security hides everything without a scope" time="0.0696096">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; scope all sees only its teams" time="0.0470376">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; scope all,finance sees only its teams" time="0.028647">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; scope all,hr sees only its teams" time="0.0285879">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; app role cannot: SELECT * FROM audit_log LIMIT 1" time="0.0316229">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; app role cannot: DELETE FROM audit_log" time="0.0201068">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; app role cannot: UPDATE audit_log SET outcome=&apos;x&apos;" time="0.0177276">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; app role cannot: INSERT INTO chunks (chunk_id) VALUES (&apos;x&apos;)" time="0.0319527">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; app role cannot: UPDATE api_keys SET revoked_at = NULL" time="0.044518">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; app role cannot: DELETE FROM documents" time="0.0339987">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; the superseded version has no chunks" time="0.0445247">
+        </testcase>
+        <testcase classname="tests/system/database-audit.test.ts" name="database and audit &gt; the audit log holds no secrets or restricted text" time="0.2292399">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/system/sources.test.ts" timestamp="2026-12-10T15:27:11.861Z" hostname="TTNPL-5293" tests="8" failures="0" errors="0" skipped="0" time="1.268807">
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; list_sources for general is exact" time="0.056767">
+        </testcase>
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; list_sources for finance is exact" time="0.028767">
+        </testcase>
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; list_sources for hr is exact" time="0.0266048">
+        </testcase>
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; only the latest Leave Policy is searchable" time="0.3402125">
+        </testcase>
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; get_document_section accepts section and chapter numbers" time="0.0511584">
+        </testcase>
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; search results have the documented shape and honour top_k" time="0.3213012">
+        </testcase>
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; the primary section beats the FAQ duplicate" time="0.283493">
+        </testcase>
+        <testcase classname="tests/system/sources.test.ts" name="sources and retrieval &gt; nonsense gets the generic not-found" time="0.1573576">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/system/ui.test.ts" timestamp="2026-12-10T15:27:11.862Z" hostname="TTNPL-5293" tests="5" failures="0" errors="0" skipped="0" time="0.0627035">
+        <testcase classname="tests/system/ui.test.ts" name="web UI &gt; serves the page without a key, with a strict CSP" time="0.009372">
+        </testcase>
+        <testcase classname="tests/system/ui.test.ts" name="web UI &gt; serves its script and stylesheet" time="0.0089665">
+        </testcase>
+        <testcase classname="tests/system/ui.test.ts" name="web UI &gt; doesn&apos;t expose anything outside the public folder" time="0.0180325">
+        </testcase>
+        <testcase classname="tests/system/ui.test.ts" name="web UI &gt; the browser-style MCP call (same-origin Origin header) works with a key" time="0.0166967">
+        </testcase>
+        <testcase classname="tests/system/ui.test.ts" name="web UI &gt; the page&apos;s calls still need a key" time="0.0074757">
+        </testcase>
+    </testsuite>
+</testsuites>

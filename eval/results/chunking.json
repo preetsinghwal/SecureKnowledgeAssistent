@@ -1,0 +1,50 @@
+{
+  "chapter (## ~450 words)": {
+    "chunks": 27,
+    "avgWords": 472,
+    "n": 21,
+    "section_found@1": 0.6190476190476191,
+    "section_found@5": 0.9523809523809523,
+    "exact_citation@1": 0,
+    "exact_citation@5": 0,
+    "missesAt1": {
+      "15": "chapter-26",
+      "16": "chapter-26",
+      "22": "chapter-22",
+      "27": "chapter-8",
+      "31": "chapter-18",
+      "32": "chapter-18",
+      "33": "chapter-26",
+      "35": "chapter-13"
+    }
+  },
+  "subsection (### ~65 words, body only)": {
+    "chunks": 196,
+    "avgWords": 59,
+    "n": 21,
+    "section_found@1": 0.8571428571428571,
+    "section_found@5": 1,
+    "exact_citation@1": 0.8571428571428571,
+    "exact_citation@5": 1,
+    "missesAt1": {
+      "22": "all-employee-handbook#22-2-pune-office",
+      "27": "all-employee-handbook#8-6-cafeteria-and-refreshments",
+      "33": "all-employee-handbook#26-3-security-and-safety"
+    }
+  },
+  "subsection + heading path (shipped)": {
+    "chunks": 196,
+    "avgWords": 73,
+    "n": 21,
+    "section_found@1": 0.8095238095238095,
+    "section_found@5": 1,
+    "exact_citation@1": 0.8095238095238095,
+    "exact_citation@5": 1,
+    "missesAt1": {
+      "22": "all-employee-handbook#22-2-pune-office",
+      "27": "all-employee-handbook#8-6-cafeteria-and-refreshments",
+      "33": "all-employee-handbook#26-3-security-and-safety",
+      "35": "all-employee-handbook#13-6-escalating-service-incidents"
+    }
+  }
+}

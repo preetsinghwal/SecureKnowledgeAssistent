@@ -1,0 +1,42 @@
+{
+  "name": "secure-knowledge-assistant",
+  "version": "1.0.0",
+  "description": "Team-scoped document Q&A with citations, exposed as an MCP server and a REST API (Node.js + TypeScript)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "start": "node dist/server.js",
+    "cli": "node dist/cli.js",
+    "dev": "tsx src/server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:system": "vitest run tests/system --reporter=default --reporter=junit --outputFile.junit=eval/results/system.xml",
+    "eval": "tsx eval/runEval.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@langchain/core": "1.5.4",
+    "@langchain/langgraph": "1.7.8",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "5.3.0",
+    "markdown-it": "15.0.3",
+    "pg": "8.23.1",
+    "pgvector": "0.3.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
